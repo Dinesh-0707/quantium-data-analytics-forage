@@ -1,149 +1,95 @@
-# Quantium Data Analytics Job Simulation — Forage
+![Quantium Data Analytics Job Simulation: Customer segmentation and store trial assessment for chips](docs/assets/banner.svg)
 
-![Quantium](https://img.shields.io/badge/Quantium-Data%20Analytics-1D9E75?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python)
-![Pandas](https://img.shields.io/badge/Pandas-Data%20Wrangling-150458?style=for-the-badge&logo=pandas)
-![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
+# Quantium Data Analytics Job Simulation
 
----
+**Customer segmentation and store trial assessment for chips**
 
-## Overview
+![Python](https://img.shields.io/badge/Python-0D1B2E?style=flat-square&logo=python&logoColor=22D3EE) ![Pandas](https://img.shields.io/badge/Pandas-0D1B2E?style=flat-square) ![SciPy](https://img.shields.io/badge/SciPy-0D1B2E?style=flat-square) ![Matplotlib](https://img.shields.io/badge/Matplotlib-0D1B2E?style=flat-square)
 
-This repository contains my completed work for the **Quantium Data Analytics Job Simulation** hosted on [Forage](https://www.theforage.com/simulations/quantium/data-analytics-rqkb).
+> A [Forage job simulation](https://www.theforage.com/simulations/quantium/data-analytics-rqkb), **not employment** with Quantium.
 
-The simulation placed me in the role of a data analyst on Quantium's retail analytics team, working with real-world transaction and customer behaviour data to deliver commercial insights and recommendations to a client Category Manager.
+| At a glance |  |
+|---|---|
+| **What it is** | Segmentation of chip buyers and an assessment of a new store layout trial. |
+| **Why it matters** | A rollout decision needs evidence that an apparent uplift is more than chance. |
+| **Skills shown** | Data cleaning, segmentation, control-store design, hypothesis testing, presentation. |
+| **What was achieved** | Positive uplifts in all three trial stores, **none statistically significant at the 5% level**. |
 
-**Analyst:** Dinesh Navaneethan  
-**Programme:** Quantium Data Analytics | Forage  
-**Completed:** April 2025  
-**Tools:** Python · Pandas · NumPy · Matplotlib · Seaborn · Scipy · PowerPoint  
+## Task 1: customer analytics
 
----
+Cleaned transaction and customer data, extracted pack size and brand, and compared segments.
 
-## Repository Structure
-
-```
-quantium-data-analytics-forage/
-│
-├── Task1/
-│   └── QVI_Task1_Dinesh.ipynb        # Customer analytics & segmentation
-│
-├── Task2/
-│   └── QVI_Task2_Dinesh.ipynb        # Uplift testing & trial assessment
-│
-├── Task3/
-│   └── Quantium_Task3_Dinesh.pptx    # Client-ready presentation (Pyramid Principle)
-│
-├── outputs/
-│   ├── plot_sales_by_segment.png
-│   ├── plot_customers_by_segment.png
-│   ├── plot_brand_affinity.png
-│   ├── plot_price_per_unit.png
-│   ├── plot_monthly_sales.png
-│   ├── plot_pack_size.png
-│   ├── plot_pretrial_alignment.png
-│   ├── plot_trial_assessment_sales.png
-│   ├── plot_trial_assessment_customers.png
-│   └── plot_uplift_summary.png
-│
-└── README.md
-```
-
----
-
-## Task 1 — Customer Analytics & Segmentation
-
-**Objective:** Analyse transaction and customer behaviour data to understand chip purchasing trends across customer segments and deliver commercial recommendations.
-
-### What I did
-- Loaded and performed high-level quality checks on `QVI_transaction_data.xlsx` and `QVI_purchase_behaviour.csv`
-- Fixed date formatting (Excel serial integers → datetime), removed salsa products and outlier customers purchasing 200+ units
-- Extracted `PACK_SIZE` and `BRAND` features from product name strings using regex
-- Merged transaction and behaviour datasets and created a `LIFESTAGE × PREMIUM_CUSTOMER` segment column
-- Analysed total sales, unique customers, units per transaction and average spend per segment
-- Ran a two-sample t-test to confirm whether Mainstream Young Singles/Couples pay significantly more per unit than the rest of the population
-- Computed brand and pack size affinity scores for the target segment
-
-### Key Findings
 | Insight | Finding |
-|--------|---------|
-| Top revenue segment | Budget – Older Families |
-| Highest growth potential | Mainstream – Young Singles/Couples |
-| Price premium confirmed | Mainstream Young Singles/Couples pay more per unit (p < 0.05) |
-| Brand affinity | Over-index on Tyrrells vs general population |
-| Pack size preference | ~25% more likely than other shoppers to buy larger packs (270g, 380g, 330g) |
+|---|---|
+| Top revenue segment | Budget, older families |
+| Growth potential | Mainstream, young singles/couples |
+| Price per unit, target segment vs rest | $4.07 vs $3.81 (two-sample t-test, p < 0.05) |
+| Brand affinity | Tyrrells (affinity 1.24) |
+| Pack size | About 25% more likely to buy 270g, 380g or 330g packs |
 
-### Sample Output
+![Sales by segment](Outputs/plot_sales_by_segment.png)
 
-![Sales by Segment](outputs/plot_sales_by_segment.png)
-![Brand Affinity](outputs/plot_brand_affinity.png)
+![Brand affinity](Outputs/plot_brand_affinity.png)
 
----
+## Task 2: trial store assessment
 
-## Task 2 — Experimentation & Uplift Testing
+Trial stores 77, 86 and 88 were matched to control stores on correlation and magnitude, controls were scaled to the pre-trial baseline, and paired t-tests compared February to April 2019.
 
-**Objective:** Assess whether the new trial store layout (stores 77, 86, 88) drove a statistically significant uplift in chip sales and customer numbers vs comparable control stores.
+| Trial vs control | Metric | Uplift | p-value |
+|---|---|---|---|
+| 77 vs 233 | Sales | +27.8% | 0.293 |
+| 77 vs 233 | Customers | +25.2% | 0.303 |
+| 86 vs 155 | Sales | +11.6% | 0.241 |
+| 86 vs 155 | Customers | +12.7% | 0.068 |
+| 88 vs 7 | Sales | +9.4% | 0.053 |
+| 88 vs 7 | Customers | +6.9% | 0.371 |
 
-### What I did
-- Built monthly store-level metrics (total sales, unique customers, transactions) for the pre-trial (Jul 2018–Jan 2019) and trial (Feb–Apr 2019) periods
-- Developed a control store matching function using two complementary similarity metrics:
-  - **Pearson correlation** — tracks whether stores move together over time
-  - **Magnitude distance** — measures whether absolute sales levels are similar
-- Selected the highest-scoring control store for each trial store
-- Scaled control store performance to the trial store's pre-trial baseline
-- Used **paired t-tests** to determine whether trial period performance was statistically significantly different from control
+**No result is significant at p < 0.05.** With three trial months the tests have little power, so this is inconclusive rather than evidence of no effect. A longer trial would be needed before recommending rollout.
 
-### Control Store Mapping
-| Trial Store | Control Store | Method |
-|-------------|---------------|--------|
-| Store 77 | Best matched via combined score | Pearson + Magnitude |
-| Store 86 | Best matched via combined score | Pearson + Magnitude |
-| Store 88 | Best matched via combined score | Pearson + Magnitude |
+![Pre-trial alignment](Outputs/plot_pretrial_alignment.png)
 
-### Sample Output
+![Uplift summary](Outputs/plot_uplift_summary.png)
 
-![Pre-Trial Alignment](outputs/plot_pretrial_alignment.png)
-![Uplift Summary](outputs/plot_uplift_summary.png)
+## Task 3: client presentation
 
----
+A 13-slide deck in Pyramid Principle structure: [Quantium_Task3.pptx](Quantium_Task3.pptx).
 
-## Task 3 — Client Report (Pyramid Principle)
+> **Known discrepancy:** the deck and the Task 2 notebook summary describe some uplifts as significant and the deck recommends rollout. The recorded p-values above do not support that. The files are kept as submitted.
 
-**Objective:** Compile findings from Tasks 1 and 2 into a structured, client-ready presentation for Julia (Category Manager), following Quantium's Pyramid Principle reporting standard.
+## Workflow
 
-### Slide Structure
-| Slide | Content |
-|-------|---------|
-| 1 | Cover |
-| 2 | Agenda |
-| 3 | Executive Summary |
-| 4 | Section break — Category |
-| 5 | Category Overview |
-| 6 | Customer Segmentation |
-| 7 | Section break — Trial |
-| 8 | Control Store Methodology |
-| 9 | Trial Results — Sales Uplift |
-| 10 | Trial Results — Customer Numbers |
-| 11 | Recommendations |
-| 12 | Next Steps |
-| 13 | Closing |
+```mermaid
+flowchart TD
+  A[Transactions and customer data] --> B[Cleaning and feature extraction]
+  B --> C[Segment analysis]
+  C --> D[Control store matching]
+  D --> E[Uplift tests]
+  E --> F[Client deck]
+```
 
----
+## Repository structure
 
-## Skills Demonstrated
+```
+Quantium_task1.ipynb     segmentation
+Quantium task 2.ipynb    trial assessment
+Quantium_Task3.pptx      presentation
+Outputs/                 charts
+```
 
-- **Data cleaning & wrangling** — handling missing values, outliers, date formatting, regex feature extraction
-- **Exploratory data analysis** — segment profiling, distribution analysis, trend identification
-- **Statistical testing** — two-sample t-tests, paired t-tests, p-value interpretation
-- **Control experiment design** — Pearson correlation matching, magnitude distance scoring
-- **Data visualisation** — Matplotlib, Seaborn, chart design for business audiences
-- **Business communication** — Pyramid Principle, stakeholder-ready reporting, commercial recommendations
+## Getting started
 
+Open the notebooks in Jupyter with Python, pandas, NumPy, Matplotlib, Seaborn and SciPy. The source data files come from the simulation and are not included.
 
-## Certificate
+## Skills demonstrated
 
-Completed via the [Quantium Data Analytics Job Simulation on Forage](https://www.theforage.com/simulations/quantium/data-analytics-rqkb).
+- Data cleaning and regex feature extraction.
+- Segment and affinity analysis.
+- Control-store design and reading p-values correctly.
+- Stakeholder reporting.
 
----
+## Author
 
-*Built as part of an ongoing data analytics portfolio. Connect with me on [LinkedIn](https://linkedin.com/in/dineshnavaneethan).*
+**Dinesh Navaneethan**<br>
+MSc Artificial Intelligence with Business Strategy — Aston University
+
+[Portfolio](https://dinesh-0707.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/dineshnavaneethan/)

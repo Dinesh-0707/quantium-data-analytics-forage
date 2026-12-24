@@ -54,7 +54,7 @@ Trial stores 77, 86 and 88 were matched to control stores on correlation and mag
 
 A 13-slide deck in Pyramid Principle structure: [Quantium_Task3.pptx](Quantium_Task3.pptx).
 
-> **Known discrepancy:** the deck and the Task 2 notebook summary describe some uplifts as significant and the deck recommends rollout. The recorded p-values above do not support that. The files are kept as submitted.
+> **Revision note (December 2026):** the deck and notebook summaries were reworded to match the recorded p-values, and placeholder charts and figures in the deck were replaced with the notebook outputs. Calculations are unchanged.
 
 ## Workflow
 
